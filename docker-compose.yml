@@ -23,7 +23,7 @@ services:
       - "8000:8000"
     environment:
       - OLLAMA_BASE_URL=http://ollama:11434
-      - LLM_MODEL=qwen2.5:7b
+      - LLM_MODEL=llama3.2
       - EMBEDDING_MODEL=nomic-embed-text
       - DOCS_DIR=/app/docs
       - CHROMA_DIR=/app/chroma_db
