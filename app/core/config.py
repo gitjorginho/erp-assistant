@@ -1,11 +1,11 @@
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
-    OLLAMA_BASE_URL: str = "http://localhost:11434"
-    LLM_MODEL: str = "qwen2.5:7b"
-    EMBEDDING_MODEL: str = "nomic-embed-text"
-    DOCS_DIR: str = "./docs"
-    CHROMA_DIR: str = "./chroma_db"
+    GOOGLE_API_KEY: str
+    LLM_MODEL: str = "gemini-2.5-flash"
+    EMBEDDING_MODEL: str = "models/text-embedding-004"
+    DOCS_DIR: str = "/app/docs"
+    CHROMA_DIR: str = "/app/chroma_db"
 
     class Config:
         env_file = ".env"
