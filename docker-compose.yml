@@ -5,7 +5,7 @@ services:
     ports:
       - "11434:11434"
     volumes:
-      - ollama_data:/root/.ollama
+      - ollama:/root/.ollama
     restart: unless-stopped
     # Descomente o bloco abaixo se tiver placa de vídeo NVIDIA e o NVIDIA Container Toolkit instalado
     # deploy:
@@ -35,4 +35,5 @@ services:
     restart: unless-stopped
 
 volumes:
-  ollama_data:
+  ollama:
+    external: true
