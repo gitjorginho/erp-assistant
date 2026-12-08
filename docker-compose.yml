@@ -1,39 +1,15 @@
 services:
-  ollama:
-    image: ollama/ollama:latest
-    container_name: erp-ollama
-    ports:
-      - "11434:11434"
-    volumes:
-      - ollama:/root/.ollama
-    restart: unless-stopped
-    # Descomente o bloco abaixo se tiver placa de vídeo NVIDIA e o NVIDIA Container Toolkit instalado
-    # deploy:
-    #   resources:
-    #     reservations:
-    #       devices:
-    #         - driver: nvidia
-    #           count: all
-    #           capabilities: [gpu]
-
   api:
     build: .
     container_name: erp-assistant-api
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env
     environment:
-      - OLLAMA_BASE_URL=http://ollama:11434
-      - LLM_MODEL=llama3.2
-      - EMBEDDING_MODEL=nomic-embed-text
       - DOCS_DIR=/app/docs
       - CHROMA_DIR=/app/chroma_db
     volumes:
       - ./docs:/app/docs
       - ./chroma_db:/app/chroma_db
-    depends_on:
-      - ollama
     restart: unless-stopped
-
-volumes:
-  ollama:
-    external: true
